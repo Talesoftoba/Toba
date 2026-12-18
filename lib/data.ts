@@ -9,7 +9,7 @@ export const site = {
   github: "https://github.com/Talesoftoba",
   linkedin: "https://www.linkedin.com/in/toba-ayoola-7b70823ab",
   // TODO: replace with your real X (Twitter) profile URL
-  x: "https://x.com/",
+  x: "https://x.com/Talesoftoba",
   description:
     "Toba Ayoola is a software engineer in Lagos building intelligent systems, dependable backend platforms and clean web experiences with Next.js, TypeScript, Node.js and more.",
 } as const;
