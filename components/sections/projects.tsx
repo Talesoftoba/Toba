@@ -10,7 +10,7 @@ import { projects, type Project, type ProjectColor } from "@/lib/data";
 import { Kicker, Reveal } from "@/components/effects/reveal";
 import { SplitText } from "@/components/effects/split-text";
 import { ProjectShot } from "@/components/project-shot";
-import { Badge } from "@/components/ui/badge";
+
 import { cn } from "@/lib/utils";
 
 if (typeof window !== "undefined") {
@@ -97,13 +97,7 @@ function DesktopStack() {
                   {p.name}
                 </h3>
                 <p className="max-w-[410px] text-[18px] font-medium leading-[1.55] text-white/80">{p.description}</p>
-                <div className="mt-[26px] flex flex-wrap gap-2.5">
-                  {p.tags.map((t) => (
-                    <Badge key={t} variant="outlineLight">
-                      {t}
-                    </Badge>
-                  ))}
-                </div>
+               
               </div>
             ))}
           </div>
@@ -171,14 +165,8 @@ function DeckCard({ project, depth, onSwipe }: { project: Project; depth: number
     >
       <h3 className="text-[34px] font-extrabold leading-none tracking-[-0.06em] text-brand-ink">{project.name}</h3>
       <p className="mt-3 text-[14.5px] font-semibold leading-[1.5] text-[#0b1812]">{project.description}</p>
-      <div className="mt-3.5 flex flex-wrap gap-2">
-        {project.tags.map((t) => (
-          <Badge key={t} variant="outline" className="px-3 py-1.5">
-            {t}
-          </Badge>
-        ))}
-      </div>
-      <ProjectShot project={project} className="mt-4 w-full" />
+      
+      <ProjectShot project={project} className="mt-5 w-full" />
       <div className="mt-auto pt-4">
         <a
           href={project.href}

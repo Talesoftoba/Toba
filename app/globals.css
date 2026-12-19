@@ -28,12 +28,14 @@
     @apply border-border;
   }
 
-  html {
+ html {
     -webkit-text-size-adjust: 100%;
+    /* Dark canvas so overscroll / any gap below the footer shows the footer colour, never white */
+    background-color: #08130f;
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply font-sans text-foreground antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }

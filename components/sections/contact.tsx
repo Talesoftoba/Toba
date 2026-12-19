@@ -80,9 +80,7 @@ export function Contact() {
         <span className="font-mono text-[12px] font-semibold uppercase tracking-[.1em] text-white min-[851px]:text-[13px]">
           © {year} {site.name}
         </span>
-        <span className="font-mono text-[12px] font-semibold uppercase tracking-[.1em] text-white min-[851px]:text-[13px]">
-          {site.location}
-        </span>
+    
         <BackToTop />
       </div>
     </section>

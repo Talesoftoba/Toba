@@ -54,7 +54,7 @@ export function Navbar() {
 
   return (
     <>
-      {/* Desktop pill */}
+     {/* Desktop pill */}
       <motion.nav
         aria-label="Primary"
         initial={false}
@@ -62,11 +62,11 @@ export function Navbar() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         style={{ x: "-50%" }}
         className={cn(
-          "fixed left-1/2 top-4 z-50 hidden h-[66px] items-center gap-[130px] overflow-hidden rounded-full border border-white/10 bg-[rgba(40,32,34,.86)] py-0 pl-9 pr-2.5 shadow-[0_18px_44px_rgba(9,21,16,.3)] backdrop-blur-xl min-[851px]:flex",
+          "fixed left-1/2 top-4 z-50 hidden h-[66px] w-[min(880px,calc(100vw_-_40px))] grid-cols-[1fr_auto_1fr] items-center overflow-hidden rounded-full border border-white/10 bg-[rgba(40,32,34,.86)] pl-9 pr-2.5 shadow-[0_18px_44px_rgba(9,21,16,.3)] backdrop-blur-xl min-[851px]:grid",
           !shown && "pointer-events-none"
         )}
       >
-        <a href="#top" className="inline-flex items-baseline text-[28px] font-extrabold tracking-[-0.05em] text-white">
+        <a href="#top" className="inline-flex items-baseline justify-self-start text-[28px] font-extrabold tracking-[-0.05em] text-white">
           {site.brand}
           <span className="text-[30px] leading-none text-brand-pink">.</span>
         </a>
@@ -85,14 +85,16 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <Magnet strength={0.2}>
-          <a
-            href="#contact"
-            className="inline-flex h-[46px] items-center rounded-full bg-brand-blush px-6 text-[15px] font-bold tracking-[-0.02em] text-[#141012] transition-colors duration-300 hover:bg-brand-lime"
-          >
-            Contact me
-          </a>
-        </Magnet>
+        <div className="justify-self-end">
+          <Magnet strength={0.2}>
+            <a
+              href="#contact"
+              className="inline-flex h-[46px] items-center rounded-full bg-brand-blush px-6 text-[15px] font-bold tracking-[-0.02em] text-[#141012] transition-colors duration-300 hover:bg-brand-lime"
+            >
+              Contact me
+            </a>
+          </Magnet>
+        </div>
         <motion.span
           aria-hidden="true"
           style={{ scaleX: progress }}

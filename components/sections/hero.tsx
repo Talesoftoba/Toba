@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Spotlight } from "@/components/effects/spotlight";
 import { ShinyText } from "@/components/effects/shiny-text";
 import { Magnet } from "@/components/effects/magnet";
@@ -30,13 +30,7 @@ export function Hero() {
           <PortraitCard />
           {/* Mobile-only calls to action */}
           <div className="flex flex-wrap justify-center gap-3 min-[851px]:hidden">
-            <Magnet>
-              <Button asChild variant="lime" size="lg">
-                <a href="#work">
-                  Explore my work <ArrowDownRight size={14} />
-                </a>
-              </Button>
-            </Magnet>
+          
             <Magnet>
               <Button asChild variant="outline" size="lg" className="text-white">
                 <a href="#contact">
