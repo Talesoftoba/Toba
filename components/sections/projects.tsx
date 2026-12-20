@@ -151,7 +151,7 @@ function DeckCard({ project, depth, onSwipe }: { project: Project; depth: number
   return (
     <motion.article
       className={cn(
-        "absolute inset-x-0 top-0 flex h-[490px] flex-col rounded-[28px] border border-brand-ink/15 p-50_22px_44px shadow-[0_14px_30px_rgba(9,21,16,.16)] will-change-transform",
+       "absolute inset-x-0 top-0 flex h-[490px] flex-col rounded-[28px] border border-brand-ink/15 px-[22px] pt-[50px] pb-[44px] shadow-[0_14px_30px_rgba(9,21,16,.16)] will-change-transform",
         tone[project.color],
         depth !== 0 && "pointer-events-none"
       )}
