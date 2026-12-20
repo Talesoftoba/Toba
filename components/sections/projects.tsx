@@ -42,18 +42,18 @@ function DesktopStack() {
         const infos = gsap.utils.toArray<HTMLElement>("[data-vs-info]", root);
         const N = cards.length;
 
-        gsap.set(cards, { transformOrigin: "50% 0%" });
+        gsap.set(cards, { transformOrigin: "50% 0%", force3D: true });
         gsap.set(cards.slice(1), { yPercent: 105 });
         gsap.set(infos.slice(1), { y: 270, opacity: 0 });
 
         const tl = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
+          defaults: { ease: "none" },
           scrollTrigger: {
             trigger: pin,
             start: "top 112px",
             end: () => `+=${Math.round(window.innerHeight * 0.95 * (N - 1))}`,
             pin: true,
-            scrub: 0.7,
+            scrub: 0.3,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => setActive(Math.round(self.progress * (N - 1))),
@@ -72,8 +72,8 @@ function DesktopStack() {
               at
             );
           }
-          tl.fromTo(infos[i - 1], { y: 0, opacity: 1 }, { y: -270, opacity: 0, duration: 1, ease: "power2.in", immediateRender: false }, at);
-          tl.fromTo(infos[i], { y: 270, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power2.out", immediateRender: false }, at);
+          tl.fromTo(infos[i - 1], { y: 0, opacity: 1 }, { y: -270, opacity: 0, duration: 1,  immediateRender: false }, at);
+          tl.fromTo(infos[i], { y: 270, opacity: 0 }, { y: 0, opacity: 1, duration: 1,  immediateRender: false }, at);
         }
       });
       return () => mm.revert();
@@ -92,7 +92,7 @@ function DesktopStack() {
         <div className="relative z-[2] flex flex-col bg-[#0b1511] px-[50px] pb-9 pt-16 text-white">
           <div className="relative flex-1">
             {projects.map((p) => (
-              <div key={p.slug} data-vs-info className="absolute inset-x-0 top-0 will-change-transform">
+            <div key={p.slug} data-vs-info className="pointer-events-none absolute inset-x-0 top-0 will-change-transform">
                 <h3 className="mb-[18px] text-[clamp(42px,4.6vw,64px)] font-extrabold leading-none tracking-[-0.07em]">
                   {p.name}
                 </h3>
@@ -101,7 +101,7 @@ function DesktopStack() {
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between border-t border-white/20 pt-6">
+          <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-6">
             <a
               href={current.href}
               target="_blank"
@@ -123,7 +123,15 @@ function DesktopStack() {
                 tone[p.color]
               )}
             >
-              <ProjectShot project={p} className="w-[min(80%,640px)]" />
+             <a
+  href={p.href}
+  target="_blank"
+  rel="noreferrer"
+  aria-label={`Open ${p.name}`}
+  className="block w-[min(80%,640px)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:scale-[1.015]"
+>
+  <ProjectShot project={p} className="w-full" />
+</a>
             </div>
           ))}
         </div>
@@ -143,16 +151,18 @@ function DeckCard({ project, depth, onSwipe }: { project: Project; depth: number
   return (
     <motion.article
       className={cn(
-        "absolute inset-x-0 top-0 flex h-[490px] flex-col rounded-[28px] border border-brand-ink/15 p-5 shadow-[0_22px_44px_rgba(9,21,16,.18)]",
+        "absolute inset-x-0 top-0 flex h-[490px] flex-col rounded-[28px] border border-brand-ink/15 p-50_22px_44px shadow-[0_14px_30px_rgba(9,21,16,.16)] will-change-transform",
         tone[project.color],
         depth !== 0 && "pointer-events-none"
       )}
       style={{ x, rotate, zIndex: 10 - depth, transformOrigin: "50% 100%", touchAction: "pan-y" }}
       animate={{ y: depth * 24, scale: 1 - depth * 0.06, opacity: depth > 2 ? 0 : 1 }}
-      transition={{ type: "spring", stiffness: 260, damping: 28 }}
+      transition={{ type: "spring", stiffness: 320, damping: 34, mass: 0.7 }}
       drag={depth === 0 ? "x" : false}
       dragSnapToOrigin
       dragElastic={0.85}
+       dragMomentum={false}
+      dragTransition={{ bounceStiffness: 500, bounceDamping: 40 }}
       onDragStart={() => {
         dragging.current = true;
       }}

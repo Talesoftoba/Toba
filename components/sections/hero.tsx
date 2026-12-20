@@ -32,7 +32,7 @@ export function Hero() {
           <div className="flex flex-wrap justify-center gap-3 min-[851px]:hidden">
           
             <Magnet>
-              <Button asChild variant="outline" size="lg" className="text-white">
+              <Button asChild variant="lime" size="lg">
                 <a href="#contact">
                   Get in touch <ArrowUpRight size={14} />
                 </a>

@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowDownRight } from "lucide-react";
-import { motion } from "motion/react";
 import { techColumns, type TechTile } from "@/lib/tech-tiles";
 import { Reveal } from "@/components/effects/reveal";
 import { SpotlightCard } from "@/components/effects/spotlight-card";
@@ -64,20 +63,14 @@ export function TechStack() {
               <div
                 key={ci}
                 className={cn(
-                  "tech-col flex flex-col gap-2.5 will-change-transform min-[851px]:gap-3.5",
+                  "tech-col flex flex-col gap-2.5 pb-2.5 will-change-transform min-[851px]:gap-3.5 min-[851px]:pb-3.5",
                   ci % 2 === 0 ? "animate-marquee-up" : "animate-marquee-down"
                 )}
               >
-                {col.map((tile, ti) => (
-                  <motion.div
-                    key={tile.label}
-                    initial={{ opacity: 0, y: 22, scale: 0.94 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: 0.3 + (ci * 2 + Math.min(ti, 4)) * 0.07, ease: [0.16, 1, 0.3, 1] }}
-                  >
+                {col.map((tile) => (
+                  <div key={tile.label}>
                     <Tile tile={tile} />
-                  </motion.div>
+                  </div>
                 ))}
                 {col.map((tile) => (
                   <div key={`dup-${tile.label}`} aria-hidden="true">

@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import {ArrowUpRight, Mail } from "lucide-react";
 import { site } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon, XIcon } from "@/components/icons";
 import { Kicker, Reveal } from "@/components/effects/reveal";
@@ -8,11 +8,11 @@ import { ContactForm } from "@/components/contact-form";
 import { BackToTop } from "@/components/back-to-top";
 
 const socials = [
-  { label: "GitHub", href: site.github, icon: <GitHubIcon className="h-[19px] w-[19px]" /> },
-  { label: "X", href: site.x, icon: <XIcon className="h-[19px] w-[19px]" /> },
-  { label: "LinkedIn", href: site.linkedin, icon: <LinkedInIcon className="h-[19px] w-[19px]" /> },
-  { label: "WhatsApp", href: site.whatsapp, icon: <WhatsAppIcon className="h-[19px] w-[19px]" /> },
-  { label: "Email", href: `mailto:${site.email}`, icon: <Mail size={19} /> },
+  { label: "GitHub", handle: "github.com/Talesoftoba", href: site.github, icon: <GitHubIcon className="h-5 w-5" /> },
+  { label: "LinkedIn", handle: "Toba Ayoola", href: site.linkedin, icon: <LinkedInIcon className="h-5 w-5" /> },
+  { label: "WhatsApp", handle: "Message me directly", href: site.whatsapp, icon: <WhatsAppIcon className="h-5 w-5" /> },
+  { label: "Email", handle: site.email, href: `mailto:${site.email}`, icon: <Mail size={20} /> },
+  { label: "X", handle: "Follow on X", href: site.x, icon: <XIcon className="h-5 w-5" /> },
 ];
 
 export function Contact() {
@@ -49,20 +49,26 @@ export function Contact() {
               </p>
             </Reveal>
             <Reveal delay={0.15}>
-              <ul className="mt-8 flex flex-wrap gap-3">
+          <ul className="mt-8 max-w-[480px] divide-y divide-white/15 overflow-hidden rounded-[22px] border border-white/20 bg-white/[.05]">
                 {socials.map((s) => (
                   <li key={s.label}>
                     <a
                       href={s.href}
                       target={s.href.startsWith("mailto:") ? undefined : "_blank"}
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-3 rounded-full border-[1.5px] border-white/60 bg-white/[.13] px-[17px] py-[13px] font-mono text-[12px] font-semibold uppercase tracking-[.08em] text-white shadow-[0_12px_28px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.16)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-brand-lime hover:bg-brand-lime hover:text-brand-ink hover:shadow-[0_18px_38px_rgba(217,244,119,.3)] min-[851px]:px-6 min-[851px]:py-4 min-[851px]:text-[13px]"
+                      className="group flex items-center gap-4 px-5 py-4 transition-colors duration-300 hover:bg-white/[.07]"
                     >
-                      <span className="text-brand-lime transition-colors duration-300 group-hover:text-brand-ink">{s.icon}</span>
-                      {s.label}
-                      <span aria-hidden="true" className="text-brand-lime transition-colors duration-300 group-hover:text-brand-ink">
-                        ↗
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-brand-lime transition-colors duration-300 group-hover:bg-brand-lime group-hover:text-brand-ink">
+                        {s.icon}
                       </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[16px] font-bold tracking-[-0.01em] text-white">{s.label}</span>
+                        <span className="block truncate text-[13px] font-medium text-white/60">{s.handle}</span>
+                      </span>
+                      <ArrowUpRight
+                        size={20}
+                        className="shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-lime"
+                      />
                     </a>
                   </li>
                 ))}
