@@ -40,48 +40,51 @@ export function Contact() {
           accent={{ Lets: "text-brand-lime", talk: "text-brand-lime" }}
         />
 
-        <div className="mt-12 grid gap-12 border-t border-white/20 pt-12 min-[851px]:grid-cols-2 min-[851px]:gap-[6vw]">
-          <div>
-            <Reveal>
-              <p className="max-w-[480px] text-[clamp(17px,1.6vw,21px)] font-medium leading-[1.6] text-white">
-                I’m open to interesting projects, collaborations and engineering opportunities. Reach out through any of
-                these channels.
-              </p>
-            </Reveal>
-            <Reveal delay={0.15}>
-          <ul className="mt-8 max-w-[480px] divide-y divide-white/15 overflow-hidden rounded-[22px] border border-white/20 bg-white/[.05]">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel="noreferrer"
-                      className="group flex items-center gap-4 px-5 py-4 transition-colors duration-300 hover:bg-white/[.07]"
-                    >
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-brand-lime transition-colors duration-300 group-hover:bg-brand-lime group-hover:text-brand-ink">
-                        {s.icon}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[16px] font-bold tracking-[-0.01em] text-white">{s.label}</span>
-                        <span className="block truncate text-[13px] font-medium text-white/60">{s.handle}</span>
-                      </span>
-                      <ArrowUpRight
-                        size={20}
-                        className="shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-lime"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+<div className="mt-12 grid gap-x-[6vw] gap-y-10 border-t border-white/20 pt-12 min-[851px]:grid-cols-2">
+          <Reveal className="min-[851px]:col-start-1 min-[851px]:row-start-1">
+            <p className="max-w-[480px] text-[clamp(17px,1.6vw,21px)] font-medium leading-[1.6] text-white">
+              I’m open to interesting projects, collaborations and engineering opportunities. Reach out through any of
+              these channels.
+            </p>
+          </Reveal>
+
+          <div className="hidden items-end min-[851px]:col-start-2 min-[851px]:row-start-1 min-[851px]:flex">
+            <Kicker className="text-[#c6d4cb]">Or send me a message</Kicker>
           </div>
 
-          <Reveal delay={0.2}>
+          <Reveal delay={0.15} className="min-[851px]:col-start-1 min-[851px]:row-start-2">
+            <ul className="max-w-[480px] divide-y divide-white/15 overflow-hidden rounded-[22px] border border-white/20 bg-white/[.05]">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noreferrer"
+                    className="group flex items-center gap-4 px-5 py-4 transition-colors duration-300 hover:bg-white/[.07]"
+                  >
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-brand-lime transition-colors duration-300 group-hover:bg-brand-lime group-hover:text-brand-ink">
+                      {s.icon}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[16px] font-bold tracking-[-0.01em] text-white">{s.label}</span>
+                      <span className="block truncate text-[13px] font-medium text-white/60">{s.handle}</span>
+                    </span>
+                    <ArrowUpRight
+                      size={20}
+                      className="shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-lime"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.2} className="min-[851px]:col-start-2 min-[851px]:row-start-2">
             <ContactForm />
           </Reveal>
         </div>
       </div>
-
+      
       <div className="relative z-10 mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/30 pt-[34px] min-[851px]:mt-12">
         <span className="font-mono text-[12px] font-semibold uppercase tracking-[.1em] text-white min-[851px]:text-[13px]">
           © {year} {site.name}
