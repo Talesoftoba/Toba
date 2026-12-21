@@ -87,7 +87,7 @@ function DesktopStack() {
     <div ref={scope} className="mx-auto hidden max-w-[1180px] min-[851px]:block">
       <div
         ref={stage}
-        className="grid h-[min(660px,calc(100svh_-_150px))] grid-cols-[.92fr_1.08fr] overflow-hidden rounded-[40px] bg-[#e7eae5] shadow-[0_40px_80px_rgba(9,21,16,.22),0_10px_24px_rgba(9,21,16,.1)]"
+        className="grid h-[min(660px,calc(100svh_-_150px))] grid-cols-[.92fr_1.08fr] overflow-hidden rounded-[40px] bg-[#0f1c17] shadow-[0_40px_80px_rgba(9,21,16,.22),0_10px_24px_rgba(9,21,16,.1)]"
       >
         <div className="relative z-[2] flex flex-col bg-[#0b1511] px-[50px] pb-9 pt-16 text-white">
           <div className="relative flex-1">
@@ -113,14 +113,14 @@ function DesktopStack() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden bg-[#e7eae5]">
+        <div className="relative overflow-hidden bg-[#0f1c17]">
           {projects.map((p) => (
             <div
               key={p.slug}
               data-vs-card
               className={cn(
-                "absolute inset-x-0 bottom-0 top-[50px] grid place-items-center rounded-t-[40px] border border-brand-ink/10 shadow-[0_-12px_30px_rgba(9,21,16,.14)] will-change-transform",
-                tone[p.color]
+              "absolute inset-x-0 bottom-0 top-[50px] grid place-items-center rounded-t-[40px] border border-white/10 bg-[#182b23] shadow-[0_-14px_34px_rgba(0,0,0,.45)] will-change-transform"
+              
               )}
             >
              <a

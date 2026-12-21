@@ -40,7 +40,7 @@ export function Contact() {
           accent={{ Lets: "text-brand-lime", talk: "text-brand-lime" }}
         />
 
-<div className="mt-12 grid gap-x-[6vw] gap-y-10 border-t border-white/20 pt-12 min-[851px]:grid-cols-2">
+<div id="contact-details" className="mt-12 grid scroll-mt-28 gap-x-[6vw] gap-y-10 border-t border-white/20 pt-12 min-[851px]:grid-cols-2">
           <Reveal className="min-[851px]:col-start-1 min-[851px]:row-start-1">
             <p className="max-w-[480px] text-[clamp(17px,1.6vw,21px)] font-medium leading-[1.6] text-white">
               I’m open to interesting projects, collaborations and engineering opportunities. Reach out through any of

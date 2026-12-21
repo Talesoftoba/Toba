@@ -88,7 +88,7 @@ export function Navbar() {
         <div className="justify-self-end">
           <Magnet strength={0.2}>
             <a
-              href="#contact"
+              href="#contact-details"
               className="inline-flex h-[46px] items-center rounded-full bg-brand-blush px-6 text-[15px] font-bold tracking-[-0.02em] text-[#141012] transition-colors duration-300 hover:bg-brand-lime"
             >
               Contact me

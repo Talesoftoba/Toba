@@ -19,6 +19,8 @@ export function scrollToHash(hash: string) {
     return;
   }
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { duration: 1.4 });
+  // Leave room for the floating navbar when jumping to the contact list + form.
+  const offset = id === "contact-details" ? -110 : 0;
+  if (lenis) lenis.scrollTo(el, { duration: 1.4, offset });
   else el.scrollIntoView({ behavior: "smooth" });
 }
