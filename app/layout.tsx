@@ -3,7 +3,7 @@ import { DM_Mono, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { site } from "@/lib/data";
+import { knowsAbout, sameAs, site } from "@/lib/data";
 
 const sans = Manrope({
   subsets: ["latin"],
@@ -19,35 +19,48 @@ const mono = DM_Mono({
   display: "swap",
 });
 
+const pageTitle = `${site.name} | ${site.role}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — ${site.role}`, template: `%s | ${site.name}` },
+  title: { default: pageTitle, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: `${site.name} — Portfolio`,
   keywords: [
     "Toba Ayoola",
-    "software engineer",
-    "full-stack developer",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "Lagos",
+    "Toba Ayoola software engineer",
+    "Toba Ayoola full-stack developer",
+    "Full-Stack Software Engineer",
+    "software engineer Lagos",
+    "Next.js developer",
+    "TypeScript developer",
+    "Node.js developer",
     "Nigeria",
   ],
   authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
-    title: `${site.name} — ${site.role}`,
+    title: pageTitle,
     description: site.description,
-    siteName: site.name,
+    siteName: `${site.name} — Portfolio`,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: pageTitle,
     description: site.description,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const viewport: Viewport = {
@@ -56,26 +69,58 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const personId = `${site.url}/#person`;
+const websiteId = `${site.url}/#website`;
+
+/** Structured data that tells Google who "Toba Ayoola" is and which profiles belong to him. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
-  sameAs: [site.github, site.linkedin],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: site.url,
+      name: `${site.name} — Portfolio`,
+      description: site.description,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#profile`,
+      url: site.url,
+      name: pageTitle,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      alternateName: site.alternateName,
+      jobTitle: site.role,
+      description: site.description,
+      url: site.url,
+      image: `${site.url}/opengraph-image`,
+      address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "University of Ilorin" },
+      knowsAbout,
+      sameAs,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <script dangerouslySetInnerHTML={{ __html: "history.scrollRestoration='manual'" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
       </body>
     </html>
   );
 }
-

@@ -245,7 +245,7 @@ export function PortraitCard() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={src}
-              alt="Portrait of Toba Ayoola"
+              alt="Portrait of Toba Ayoola, Software Engineer"
               draggable={false}
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"

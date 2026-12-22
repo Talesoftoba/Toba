@@ -1,18 +1,41 @@
 export const site = {
   name: "Toba Ayoola",
+  alternateName: "Samuel Ayoola",
   brand: "Toba",
-  role: "Software Engineer",
+  role: "Full-Stack Software Engineer",
   location: "Lagos, Nigeria",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://talesoftoba.vercel.app",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobacodes.vercel.app").replace(/\/$/, ""),
   email: "Tobaking4@gmail.com",
   whatsapp: "https://wa.me/2349039224121",
   github: "https://github.com/Talesoftoba",
   linkedin: "https://www.linkedin.com/in/toba-ayoola-7b70823ab",
-  // TODO: replace with your real X (Twitter) profile URL
+  // TODO: replace with your real X (Twitter) profile URL, then also add it to `sameAs` below.
   x: "https://x.com/Talesoftoba",
   description:
-    "Toba Ayoola is a software engineer in Lagos building intelligent systems, dependable backend platforms and clean web experiences with Next.js, TypeScript, Node.js and more.",
+    "Toba Ayoola is a Full-Stack Software Engineer in Lagos, Nigeria building scalable SaaS, e-commerce and fintech platforms with Next.js, TypeScript and Node.js.",
 } as const;
+
+/** Official profiles Google should connect to your name (used in structured data). */
+export const sameAs: string[] = [site.github, site.linkedin, site.x];
+
+/** Topics you want to be associated with (used in structured data). */
+export const knowsAbout: string[] = [
+  "Full-Stack Software Engineering",
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "NestJS",
+  "PostgreSQL",
+  "Supabase",
+  "Firebase",
+  "Prisma",
+  "Stripe",
+  "Paystack",
+  "REST APIs",
+  "SaaS platforms",
+  "E-commerce",
+];
 
 export const navLinks = [
   { label: "Home", href: "#top" },

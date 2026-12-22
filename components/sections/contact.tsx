@@ -59,7 +59,7 @@ export function Contact() {
                   <a
                     href={s.href}
                     target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     className="group flex items-center gap-4 px-5 py-4 transition-colors duration-300 hover:bg-white/[.07]"
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-brand-lime transition-colors duration-300 group-hover:bg-brand-lime group-hover:text-brand-ink">
