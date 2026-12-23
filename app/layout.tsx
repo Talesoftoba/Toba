@@ -110,6 +110,11 @@ const jsonLd = {
       url: site.url,
       image: `${site.url}/images/portrait.jpg`,
       address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: "Bachelor of Science in Mass Communication",
+      },
       knowsAbout,
       sameAs,
     },

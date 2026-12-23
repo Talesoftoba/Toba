@@ -35,6 +35,7 @@ export const knowsAbout: string[] = [
   "REST APIs",
   "SaaS platforms",
   "E-commerce",
+  "Mass Communication",
 ];
 
 export const navLinks = [
