@@ -103,7 +103,7 @@ const jsonLd = {
       jobTitle: site.role,
       description: site.description,
       url: site.url,
-      image: `${site.url}/opengraph-image`,
+      image: `${site.url}/images/portrait.jpg`,
       address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
       alumniOf: { "@type": "CollegeOrUniversity", name: "University of Ilorin" },
       knowsAbout,
